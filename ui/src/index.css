@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-body antialiased;
+    font-feature-settings: "cv11", "ss01";
+    background-image:
+      radial-gradient(circle at 12% 4%, rgba(12, 110, 107, 0.045), transparent 25rem),
+      radial-gradient(circle at 92% 18%, rgba(245, 158, 11, 0.035), transparent 24rem);
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+  }
+
+  button, input {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.accent.DEFAULT");
+    outline-offset: 3px;
+    border-radius: 7px;
+  }
+
+  ::selection {
+    background: theme("colors.accent.soft");
+    color: theme("colors.accent.dark");
+  }
+}
+
+@layer components {
+  .soft-card {
+    @apply rounded-[22px] border border-border bg-surface shadow-soft;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+
+  .soft-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px -20px rgba(15, 27, 52, .25);
+    border-color: rgba(12, 110, 107, .18);
+  }
+
+  .num-display {
+    @apply font-mono tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
