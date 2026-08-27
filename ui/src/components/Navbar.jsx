@@ -51,19 +51,21 @@ export default function Navbar({
 
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[272px] border-r border-border bg-white lg:flex lg:flex-col">
+      {/* DESKTOP SIDEBAR */}
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[272px] border-r border-[#8fc5c1] bg-gradient-to-b from-[#a9d8d4] via-[#b9dfdc] to-[#b1d4dc] lg:flex lg:flex-col">
         <SidebarContent
           activePage={activePage}
           onNavigate={onNavigate}
         />
       </aside>
 
-      <header className="sticky top-0 z-30 flex h-[70px] items-center border-b border-border bg-white/90 px-4 shadow-sm backdrop-blur-xl lg:hidden">
+      {/* MOBILE HEADER */}
+      <header className="sticky top-0 z-30 flex h-[70px] items-center border-b border-[#cfe4e3] bg-[#e8f5f4]/95 px-4 shadow-sm backdrop-blur-xl lg:hidden">
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
           aria-label="Open navigation"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-canvas text-ink transition hover:border-accent hover:text-accent"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#cfe4e3] bg-white/80 text-ink shadow-sm transition hover:border-accent hover:text-accent"
         >
           <Menu size={21} />
         </button>
@@ -89,6 +91,7 @@ export default function Navbar({
         </button>
       </header>
 
+      {/* MOBILE DRAWER */}
       {drawerOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <button
@@ -98,10 +101,10 @@ export default function Navbar({
             className="absolute inset-0 bg-ink/30 backdrop-blur-sm"
           />
 
-          <aside className="relative flex h-full w-[290px] flex-col bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-border px-5 py-4">
+          <aside className="relative flex h-full w-[290px] flex-col border-r border-[#8fc5c1] bg-gradient-to-b from-[#a9d8d4] via-[#b9dfdc] to-[#b1d4dc] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#cfe4e3] px-5 py-4">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-white">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-white shadow-soft">
                   <Compass size={20} />
                 </span>
 
@@ -119,7 +122,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-ink-soft hover:bg-canvas hover:text-ink"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-ink-soft transition hover:bg-white/70 hover:text-ink"
               >
                 <X size={19} />
               </button>
@@ -142,6 +145,7 @@ function SidebarContent({
 }) {
   return (
     <>
+      {/* LOGO */}
       <div className="px-6 pb-5 pt-7">
         <button
           type="button"
@@ -154,7 +158,7 @@ function SidebarContent({
               strokeWidth={2.2}
             />
 
-            <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-amber-300" />
+            <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-[#e5f5f3] bg-amber-300" />
           </span>
 
           <span>
@@ -169,7 +173,8 @@ function SidebarContent({
         </button>
       </div>
 
-      <div className="mx-5 mb-4 rounded-2xl bg-accent-soft px-4 py-3">
+      {/* SYSTEM INFO */}
+      <div className="mx-5 mb-4 rounded-2xl border border-[#c9e2e0] bg-white/65 px-4 py-3 shadow-sm backdrop-blur-sm">
         <div className="flex items-center gap-2 text-xs font-bold text-accent">
           <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
           ML forecasting system
@@ -180,13 +185,15 @@ function SidebarContent({
         </p>
       </div>
 
+      {/* NAVIGATION */}
       <SidebarNav
         activePage={activePage}
         onNavigate={onNavigate}
       />
 
-      <div className="mt-auto border-t border-border p-5">
-        <div className="rounded-2xl bg-canvas p-3.5">
+      {/* PROJECT FOCUS */}
+      <div className="mt-auto border-t border-[#cfe4e3] p-5">
+        <div className="rounded-2xl border border-[#d2e6e5] bg-white/65 p-3.5 shadow-sm backdrop-blur-sm">
           <p className="text-[10px] font-bold uppercase tracking-[.14em] text-ink-faint">
             Project focus
           </p>
@@ -231,16 +238,16 @@ function SidebarNav({
               className={[
                 'group flex w-full items-center gap-3 rounded-2xl px-3.5 py-3 text-left transition-all duration-200',
                 active
-                  ? 'bg-accent text-white shadow-soft'
-                  : 'text-ink-soft hover:bg-canvas hover:text-ink',
+                  ? 'bg-accent text-white shadow-[0_10px_25px_rgba(12,110,107,0.22)]'
+                  : 'text-ink-soft hover:bg-white/70 hover:text-ink hover:shadow-sm',
               ].join(' ')}
             >
               <span
                 className={[
                   'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition',
                   active
-                    ? 'bg-white/15 text-white'
-                    : 'bg-canvas text-accent group-hover:bg-accent-soft',
+                    ? 'bg-white/20 text-white shadow-sm'
+                    : 'bg-white/75 text-accent shadow-sm group-hover:bg-accent-soft',
                 ].join(' ')}
               >
                 <Icon
@@ -257,7 +264,7 @@ function SidebarNav({
                 <span
                   className={
                     active
-                      ? 'block text-[10px] text-white/70'
+                      ? 'block text-[10px] text-white/75'
                       : 'block text-[10px] text-ink-faint'
                   }
                 >
@@ -278,6 +285,7 @@ function SidebarNav({
         }
       )}
 
+      {/* REVIEW TEXT */}
       <div className="mt-4 px-3 pt-3">
         <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-ink-faint">
           <History size={13} />
